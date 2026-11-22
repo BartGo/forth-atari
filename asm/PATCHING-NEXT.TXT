@@ -9,6 +9,22 @@
 
 ( below disassembly from $0F47 
 
+    0F47: A0 01             LDY #$01
+    0F49: B1 CA             LDA ($CA),Y
+    0F4B: 85 CE             STA $CE
+    0F4D: 88                DEY
+    0F4E: B1 CA             LDA ($CA),Y
+    0F50: 85 CD             STA $CD
+    0F52: 18                CLC
+    0F53: A5 CA             LDA $CA
+    0F55: 69 02             ADC #$02
+    0F57: 85 CA             STA $CA
+    0F59: 90 02             BCC $0F5D
+    0F5B: E6 CB             INC $CB
+    0F5D: 4C CC 00          JMP $00CC     
+
+A0  1  B1  CA  85  CE  88  B1 CA  85  CD  18  A5  CA  69  2  85  CA  90   2  E6  CB  4C  CC  0 
+
 0F47: LDY #$01
       LDY ($CA),Y # this is IP
       STA $CE     # this is W+1

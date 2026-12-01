@@ -455,8 +455,8 @@ DECIMAL
   CR ." -- EDYTOR-FORTH, by Roland Pantola --"
   CR ." EDIT    -> edit current screen"
   CR ." n E.    -> edit screen n"
-  CR ."  Shift+Del, Tab -> cut to/from buffer"
-  CR ."  Enter moves down and clears buffer"
+  CR ."  Shift+Del, Tab -> cut to/from buf"
+  CR ."  Enter moves down and clears buf"
   CR ."  To exit: Escape, Space" 
   CR ." -- FIG LINE EDITOR & screen mngmnt --"
   CR ." SCR ?   -> show current screen number"
@@ -468,12 +468,12 @@ DECIMAL
   CR ." CLEAR   -> clear current screen"
   CR ." n P ccc -> put text ccc in line n"
   CR ." n K     -> kill (erase) line n"
-  CR ." FL.     -> save (FLUSH)"
+  CR ." FL.     -> save (FLUSH) buffers"
   CR ." EB.     -> undo (EMPTY-BUFFERS)"
-  CR ." .BUFS   -> show disk buffers"
+  CR ." .BUFS / MARK   -> show/mark buffers"
+  CR ." n m SEARCH XYZ -> search screens n:m"
   CR ." n LOAD  -> compile from screen n"
   CR ." WHERE   -> show last compile error"
-  CR ." n m SEARCH XYZ -> search screens"
 CR ;
  
 : HELP ( -- ; display help )

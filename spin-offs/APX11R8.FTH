@@ -135,7 +135,8 @@ HEX
 : TEXT/ HERE C/L 1+ BLANKS WORD HERE PAD C/L 1+ CMOVE ;
 : LINE/ DUP FFF0 AND 17 ?ERROR SCR @ (LINE) DROP ;
 : -MOVE/ LINE/ C/L CMOVE UPDATE ; 
-: P 1 TEXT/ PAD 1+ SWAP -MOVE/ ; ( = P )
+: P 1 TEXT/ PAD 1+ SWAP -MOVE/ ; ( = P/ut ln )
+: K LINE C/L BL FILL UPDATE ;  ( = K/ill = E/rase ln )
 
 DECIMAL
 : L. ( -- )
@@ -451,13 +452,13 @@ UNTIL ; : DIS DISASSEMBLE ;
 DECIMAL
 : ED-HELP ( -- ; display FIG EDITOR help )
   CR
-  CR ." 1) EDYTOR-FORTH by Roland Pantola
+  CR ." -- EDYTOR-FORTH, by Roland Pantola --"
   CR ." EDIT    -> edit current screen"
   CR ." n E.    -> edit screen n"
   CR ."  Shift+Del, Tab -> cut to/from buffer"
   CR ."  Enter moves down and clears buffer"
-  CR ."  To exit: Escape, Space" CR
-  CR ." 2) FIG LINE EDITOR and screen mngmnt"
+  CR ."  To exit: Escape, Space" 
+  CR ." -- FIG LINE EDITOR & screen mngmnt --"
   CR ." SCR ?   -> show current screen number"
   CR ." n SCR ! -> select screen n"
   CR ." n LIST  -> show content of screen n"
@@ -466,13 +467,14 @@ DECIMAL
   CR ." P. / PP.-> LIST prev screen    32/64"
   CR ." CLEAR   -> clear current screen"
   CR ." n P ccc -> put text ccc in line n"
+  CR ." n K     -> kill (erase) line n"
   CR ." FL.     -> save (FLUSH)"
   CR ." EB.     -> undo (EMPTY-BUFFERS)"
   CR ." .BUFS   -> show disk buffers"
   CR ." n LOAD  -> compile from screen n"
   CR ." WHERE   -> show last compile error"
   CR ." n m SEARCH XYZ -> search screens"
-CR CR ;
+CR ;
  
 : HELP ( -- ; display help )
   CR
